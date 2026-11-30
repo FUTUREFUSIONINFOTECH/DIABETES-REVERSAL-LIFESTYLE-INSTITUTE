@@ -423,6 +423,11 @@ body{ overflow-x:hidden; }
 }
 @media(min-width:851px){.mobile-admin-link{display:none!important}}
 
+
+#sa-patients .admin-table{min-width:1050px}
+#patientSurveyDetails{scroll-margin-top:18px}
+#patientSurveyDetails .notice{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -545,7 +550,7 @@ body{ overflow-x:hidden; }
     </section>
     <section id="sa-patients" class="admin-page">
      <div class="admin-head"><div><h1>Patient Details</h1><span class="page-intro">All patient accounts created through the website Sign Up form.</span></div></div>
-     <div class="admin-box"><h3>Registered Patient Accounts</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User ID</th><th>Name</th><th>Full Name</th><th>Email</th><th>Phone Number</th><th>Registered On</th><th>Account Status</th><th>Actions</th></tr></thead><tbody id="saPatientRows"></tbody></table></div><div class="admin-note">Only customer self-registrations are shown here. Use Activate, Deactivate or Disable to manage account access.</div></div>
+     <div class="admin-box"><h3>Registered Patient Accounts</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User ID</th><th>Name</th><th>Full Name</th><th>Email</th><th>Phone Number</th><th>Registered On</th><th>Questionnaire Count</th><th>Latest Answers</th><th>Account Status</th><th>Actions</th></tr></thead><tbody id="saPatientRows"></tbody></table></div><div class="admin-note">Only customer self-registrations are shown here. Use Activate, Deactivate or Disable to manage account access. Questionnaire responses are linked to each patient User ID.</div><div id="patientSurveyDetails" class="admin-box" style="display:none;margin-top:16px"></div></div>
     </section>
 
     <section id="sa-content" class="admin-page"><div class="admin-head"><div><h1>Articles & Community</h1><span class="page-intro">Create blog articles and community announcements.</span></div></div>
@@ -635,7 +640,27 @@ function saSaveCourse(e){e.preventDefault();let f=document.getElementById('saCou
 function saResolveEnquiry(i){saEnquiries[i].status='Handled';saRefresh();alert('Enquiry marked handled in demo.')}
 function viewEnquiry(i){let x=saEnquiries[i];document.getElementById('enquiryViewContent').innerHTML=`<p><b>Name:</b> ${saEsc(x.name)}</p><p><b>Type:</b> ${saEsc(x.type)}</p><p><b>Email:</b> ${saEsc(x.email||'Not provided')}</p><p><b>Phone Number:</b> ${saEsc(x.phone||'Not provided')}</p><hr><b>Full Message</b><p>${saEsc(x.message||'No message provided')}</p>`;document.getElementById('enquiryViewModal').style.display='flex'}
 function closeEnquiryView(){document.getElementById('enquiryViewModal').style.display='none'}
-function saRefreshPatients(){let rows=document.getElementById('saPatientRows');if(!rows)return;let users=JSON.parse(localStorage.getItem('drli_customers')||'[]');rows.innerHTML=users.length?users.map((u,i)=>{let status=u.accountStatus||'Active';let statusClass=status==='Active'?'':status==='Disabled'?'style="background:#ffe8e8;color:#a33131"':'style="background:#fff4d8;color:#805a12"';return `<tr><td><b>${saEsc(u.uid)}</b></td><td>${saEsc(u.name)}</td><td>${saEsc(u.full)}</td><td>${saEsc(u.email)}</td><td>${saEsc(u.phone)}</td><td>${saEsc(u.createdAt?new Date(u.createdAt).toLocaleDateString('en-IN'):'—')}</td><td><span class="admin-chip" ${statusClass}>${saEsc(status)}</span></td><td><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="admin-btn light" onclick="setPatientStatus(${i},'Active')">Activate</button><button class="admin-btn light" onclick="setPatientStatus(${i},'Inactive')">Deactivate</button><button class="admin-btn light" onclick="setPatientStatus(${i},'Disabled')">Disable</button></div></td></tr>`}).join(''):'<tr><td colspan="8" class="admin-empty">No customer sign-ups yet. Registered users will appear here automatically.</td></tr>';let stat=document.getElementById('saPatients');if(stat)stat.textContent=users.length}
+function saRefreshPatients(){
+ let rows=document.getElementById('saPatientRows');if(!rows)return;
+ let users=JSON.parse(localStorage.getItem('drli_customers')||'[]');
+ let submissions=JSON.parse(localStorage.getItem('drli_questionnaire_responses')||'[]');
+ rows.innerHTML=users.length?users.map((u,i)=>{
+  let status=u.accountStatus||'Active',patientRuns=submissions.filter(r=>r.uid===u.uid),latest=patientRuns.slice().sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt))[0];
+  let statusClass=status==='Active'?'':status==='Disabled'?'style="background:#ffe8e8;color:#a33131"':'style="background:#fff4d8;color:#805a12"';
+  return `<tr><td><b>${saEsc(u.uid)}</b></td><td>${saEsc(u.name)}</td><td>${saEsc(u.full)}</td><td>${saEsc(u.email)}</td><td>${saEsc(u.phone)}</td><td>${saEsc(u.createdAt?new Date(u.createdAt).toLocaleDateString('en-IN'):'—')}</td><td><b>${patientRuns.length}</b></td><td>${latest?`<button class="admin-btn light" onclick="viewPatientAnswers('${saEsc(u.uid)}')">${latest.answers.length} answers · View</button>`:'—'}</td><td><span class="admin-chip" ${statusClass}>${saEsc(status)}</span></td><td><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="admin-btn light" onclick="setPatientStatus(${i},'Active')">Activate</button><button class="admin-btn light" onclick="setPatientStatus(${i},'Inactive')">Deactivate</button><button class="admin-btn light" onclick="setPatientStatus(${i},'Disabled')">Disable</button></div></td></tr>`
+ }).join(''):'<tr><td colspan="10" class="admin-empty">No customer sign-ups yet. Registered users will appear here automatically.</td></tr>';
+ let stat=document.getElementById('saPatients');if(stat)stat.textContent=users.length
+}
+function viewPatientAnswers(uid){
+ let box=document.getElementById('patientSurveyDetails');if(!box)return;
+ let users=JSON.parse(localStorage.getItem('drli_customers')||'[]'),user=users.find(x=>x.uid===uid);
+ let runs=JSON.parse(localStorage.getItem('drli_questionnaire_responses')||'[]').filter(r=>r.uid===uid).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
+ box.style.display='block';
+ if(!runs.length){box.innerHTML=`<h3>Questionnaire Responses · ${saEsc(uid)}</h3><p>No questionnaire submissions yet.</p>`;return}
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3>Questionnaire Responses</h3><p><b>${saEsc(user?.full||'Patient')}</b> · User ID: <b>${saEsc(uid)}</b> · ${runs.length} submission(s)</p></div><button class="admin-btn light" onclick="document.getElementById('patientSurveyDetails').style.display='none'">Close</button></div>`+
+ runs.map((run,idx)=>`<div class="notice" style="margin:12px 0"><b>Submission ${runs.length-idx}</b> · ${saEsc(new Date(run.submittedAt).toLocaleString('en-IN'))}<br><b>Answered:</b> ${run.answers.length} / ${run.totalQuestions} questions · <b>Score:</b> ${run.score}/${run.maxScore} (${run.percent}%) · <b>Result:</b> ${saEsc(run.band)}<div style="margin-top:12px;display:grid;gap:10px">${run.answers.map((a,i)=>`<div style="padding:10px;border:1px solid #e2ece5;border-radius:10px;background:#fff"><b>Q${i+1}. ${saEsc(a.question)}</b><p style="margin:6px 0 0"><b>Selected answer:</b> ${saEsc(a.optionLabel)} (${saEsc(a.optionLetter)})</p></div>`).join('')}</div></div>`).join('');
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function setPatientStatus(i,status){let users=JSON.parse(localStorage.getItem('drli_customers')||'[]');if(!users[i])return;users[i].accountStatus=status;localStorage.setItem('drli_customers',JSON.stringify(users));saRefreshPatients();alert('Patient account status updated: '+status)}
 function saRefreshPurchases(){let body=document.getElementById('saSalesRows');if(!body)return;let filter=document.getElementById('saPurchaseTypeFilter')?.value||'All';let rows=[...saEbooks.map(x=>({...x,type:'eBook'})),...saCourses.map(x=>({...x,type:'Course'}))].filter(x=>filter==='All'||x.type===filter);body.innerHTML=rows.map(x=>`<tr><td>${saEsc(x.title)}</td><td>${x.type}</td><td>${saMoney(x.price)}</td><td>${x.purchases}</td><td>${saMoney(x.price*x.purchases)}</td></tr>`).join('')}
 
@@ -672,10 +697,25 @@ function addAdminStory(e){e.preventDefault();let f=storyAdminVideo.files[0];if(s
 function addSurveyQuestion(e){e.preventDefault();questionBank.push({q:newQuestionText.value,o:['A','B','C','D','E'].map(k=>[document.getElementById('new'+k).value,Number(document.getElementById('score'+k).value)])});e.target.reset();refreshExtraAdmin();alert('Question added. Total questions: '+questionBank.length)}
 function refreshExtraAdmin(){let pa=document.getElementById('publicArticles');if(pa)pa.innerHTML=demoArticles.map((x,i)=>`<div class="card"><span class="tag">${escDemo(x.cat)}</span><h3>${escDemo(x.title)}</h3><p>${escDemo(x.body.slice(0,135))}${x.body.length>135?'…':''}</p><a class="link" onclick="openAdminArticle(${i})">Read Article →</a></div>`).join('');let a=document.getElementById('adminPublishedContent');if(a)a.innerHTML=[...demoArticles.map(x=>`<div class="notice"><b>Article: ${escDemo(x.title)}</b><br>${escDemo(x.cat)} · ${escDemo(x.body)}</div>`),...demoAnnouncements.map(x=>`<div class="notice"><b>Community: ${escDemo(x.title)}</b><br>${escDemo(x.date)} · ${escDemo(x.body)}</div>`)].join('');let s=document.getElementById('adminStoryItems');if(s)s.innerHTML=demoStories.map(x=>`<div class="notice"><b>${escDemo(x.type)} · ${escDemo(x.name)}</b><br>${escDemo(x.text)} ${x.video?' · '+escDemo(x.video):''}</div>`).join('');let q=document.getElementById('adminQuestionItems');if(q)q.innerHTML=questionBank.map((x,i)=>`<div class="notice"><b>Q${i+1}. ${escDemo(x.q)}</b><br>${x.o.map((v,j)=>String.fromCharCode(65+j)+'. '+escDemo(v[0])+' (score '+v[1]+')').join(' · ')}</div>`).join('');let n=document.getElementById('questionTotal');if(n)n.textContent=questionBank.length+' questions';let pub=document.getElementById('publicStories');if(pub)pub.innerHTML=demoStories.map(x=>`<div class="storytile"><span class="tag">${escDemo(x.type)} Story</span><h3>${escDemo(x.name)}</h3><p>${escDemo(x.text)}</p>${x.video?'<p>Video: '+escDemo(x.video)+'</p>'+(x.videoUrl?'<video controls playsinline style="width:100%;max-height:260px;border-radius:12px;background:#123f32" src="'+x.videoUrl+'"></video>':'<div class="notice">Video file selected. Re-select after reopening the demo; permanent hosting requires cloud upload.</div>'):''}</div>`).join('')}
 let questionIndex=0,answers=[];
-function startQuestionnaire(){questionIndex=0;answers=[];surveyStart.style.display='none';surveyFinal.style.display='none';surveyRun.style.display='block';renderQuestion()}
+function startQuestionnaire(){
+ if(!activeCustomer){
+  surveyStart.innerHTML='<h2>Sign in required</h2><p>Please sign in with your User ID before answering the questionnaire. This links your answers to your patient account for counselling.</p><button class="btn" onclick="showPage(\'signin\')">Sign In</button> <button class="btn alt" onclick="showPage(\'signup\')">Create Account</button>';
+  return;
+ }
+ questionIndex=0;answers=[];surveyStart.style.display='none';surveyFinal.style.display='none';surveyRun.style.display='block';renderQuestion()
+}
 function renderQuestion(){let q=questionBank[questionIndex];surveyStep.textContent=`Question ${questionIndex+1} of ${questionBank.length}`;surveyBar.style.width=(questionIndex/questionBank.length*100)+'%';surveyPrompt.textContent=q.q;surveyChoices.innerHTML=q.o.map((v,i)=>`<button class="qoption ${answers[questionIndex]===i?'selected':''}" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${escDemo(v[0])}</button>`).join('');surveyNext.disabled=answers[questionIndex]===undefined;surveyNext.textContent=questionIndex===questionBank.length-1?'View Result':'Next Question →'}
 function chooseAnswer(i){answers[questionIndex]=i;renderQuestion()}
-function nextQuestion(){if(answers[questionIndex]===undefined)return;if(questionIndex<questionBank.length-1){questionIndex++;renderQuestion()}else{let score=questionBank.reduce((s,q,i)=>s+q.o[answers[i]][1],0),max=questionBank.length*4,pct=Math.round(score/max*100),band=pct<35?'Getting Started':pct<70?'Building Consistency':'Strong Self-Reported Habits';surveyRun.style.display='none';surveyFinal.style.display='block';surveyBar.style.width='100%';surveyFinal.innerHTML=`<span class="tag">Completed</span><h2>Your Self-Reflection Result</h2><h1 style="color:#176b52">${pct}%</h1><h3>${band}</h3><p>Score: ${score} / ${max}</p><div class="notice">Demo self-reflection only. This is not a medical diagnosis or treatment recommendation.</div><button class="btn" onclick="startQuestionnaire()">Retake</button>`}}
+function nextQuestion(){
+ if(answers[questionIndex]===undefined)return;
+ if(questionIndex<questionBank.length-1){questionIndex++;renderQuestion();return}
+ let score=questionBank.reduce((s,q,i)=>s+q.o[answers[i]][1],0),max=questionBank.length*4,pct=Math.round(score/max*100),band=pct<35?'Getting Started':pct<70?'Building Consistency':'Strong Self-Reported Habits';
+ let response={uid:activeCustomer.uid,patientName:activeCustomer.full||activeCustomer.name||'',submittedAt:new Date().toISOString(),totalQuestions:questionBank.length,score,maxScore:max,percent:pct,band,answers:questionBank.map((q,i)=>({question:q.q,optionLetter:String.fromCharCode(65+answers[i]),optionLabel:q.o[answers[i]][0],score:q.o[answers[i]][1]}))};
+ let history=JSON.parse(localStorage.getItem('drli_questionnaire_responses')||'[]');history.push(response);localStorage.setItem('drli_questionnaire_responses',JSON.stringify(history));
+ surveyRun.style.display='none';surveyFinal.style.display='block';surveyBar.style.width='100%';
+ surveyFinal.innerHTML=`<span class="tag">Completed</span><h2>Your Self-Reflection Result</h2><h1 style="color:#176b52">${pct}%</h1><h3>${band}</h3><p>Score: ${score} / ${max}</p><div class="notice">Your answers have been saved under User ID: <b>${saEsc(activeCustomer.uid)}</b>. The counselling team can review your responses. Demo self-reflection only; this is not a medical diagnosis or treatment recommendation.</div><button class="btn" onclick="startQuestionnaire()">Retake</button>`;
+ if(typeof saRefreshPatients==='function')saRefreshPatients();
+}
 
 function demoAction(type){alert('This is a clickable demo. '+type+' functionality will be connected in the production website.');}
 </script>

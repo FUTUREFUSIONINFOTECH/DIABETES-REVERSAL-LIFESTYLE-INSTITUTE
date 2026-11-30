@@ -20,6 +20,9 @@ footer{margin-top:60px;background:#123f32;color:#eaf5ee;padding:42px 22px 20px}.
 .page{display:none;padding:45px 0 30px;min-height:60vh}.page.active{display:block}.page h1{font-size:40px;color:#173d30;line-height:1.15}.page-intro{max-width:760px;color:var(--muted)}.form{display:grid;gap:12px;max-width:620px}.form input,.form textarea,.form select{width:100%;padding:13px 15px;border:1px solid #d9e7de;border-radius:12px;font:inherit;background:white}.form textarea{min-height:110px}.notice{background:#fff8e8;border:1px solid #f1dfb6;border-radius:14px;padding:13px;color:#705d2e;font-size:13px;margin:15px 0}
 @media(max-width:850px){nav{display:none;position:absolute;top:67px;left:0;right:0;background:white;padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #e5eee8}nav.open{display:flex}.menu{display:block}.navbtn{display:none}.hero{grid-template-columns:1fr;padding:42px 0}.visual{min-height:280px}.trust{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){main{padding:0 16px}.nav{padding:10px 16px}.brand{font-size:13px}.hero h1{font-size:39px;letter-spacing:-1.2px}.hero p{font-size:15px}.visual{min-height:240px}.plant{font-size:115px}.grid{grid-template-columns:1fr}.section-head h2,.split h2{font-size:28px}.split{padding:24px}.banner{padding:27px;display:block}.banner h2{font-size:25px}.banner .btn{margin-top:18px}.foot{grid-template-columns:1fr}.page h1{font-size:33px}}
+
+.admin-portal{max-width:1180px;margin:24px auto 50px;padding:0 22px}.admin-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.admin-side{background:#123f32;color:#eaf5ee;border-radius:18px;padding:15px;height:max-content;position:sticky;top:90px}.admin-side h3{margin:0 0 14px;color:#fff}.admin-nav{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:9px;background:transparent;color:#d2e7db;font-weight:650;cursor:pointer}.admin-nav.active,.admin-nav:hover{background:#ffffff20;color:#fff}.admin-page{display:none}.admin-page.active{display:block}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.admin-head h1{margin:0;color:#173d30;font-size:29px}.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.admin-stat,.admin-box{background:#fff;border:1px solid #e5eee8;border-radius:15px;padding:15px}.admin-stat span{display:block;color:#687a72;font-size:12px}.admin-stat strong{display:block;font-size:24px;color:#176b52;margin-top:5px}.admin-box{margin-bottom:14px;min-width:0}.admin-box h3{margin:0 0 13px;color:#204b39}.admin-table-wrap{overflow:auto}.admin-table{width:100%;border-collapse:collapse;min-width:600px}.admin-table th{text-align:left;color:#75857c;font-size:11px;text-transform:uppercase;padding:10px;border-bottom:1px solid #e5eee8}.admin-table td{padding:11px 10px;border-bottom:1px solid #edf2ee;font-size:12px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-field{display:flex;flex-direction:column;gap:6px}.admin-field label{font-size:12px;font-weight:750;color:#4b5e53}.admin-field input,.admin-field textarea,.admin-field select{width:100%;padding:10px;border:1px solid #d9e7de;border-radius:10px;font:inherit}.admin-field textarea{min-height:75px}.admin-form .wide{grid-column:1/-1}.admin-btn{border:0;border-radius:8px;padding:8px 11px;background:#176b52;color:white;font-weight:700;cursor:pointer}.admin-btn.light{background:#eaf6ef;color:#176b52}.admin-note{padding:11px;border-radius:10px;background:#fff8e8;border:1px solid #f1dfb6;color:#705d2e;font-size:12px;margin:12px 0}.admin-chip{display:inline-block;padding:4px 8px;border-radius:30px;background:#eaf6ef;color:#176b52;font-size:11px;font-weight:800}.admin-login{max-width:420px;margin:25px auto;background:#fff;border:1px solid #e5eee8;border-radius:18px;padding:23px}.generated-credentials{background:#eaf6ef;border:1px solid #c7e4d2;padding:13px;border-radius:12px;margin-top:13px;color:#174b38}.admin-empty{text-align:center;color:#819087;padding:20px}@media(max-width:850px){.admin-shell{grid-template-columns:1fr}.admin-side{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.admin-side h3{display:none}.admin-nav{white-space:nowrap;width:auto}.admin-stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.admin-portal{padding:0 8px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-head h1{font-size:24px}}
+
 </style>
 </head>
 <body>
@@ -28,7 +31,7 @@ footer{margin-top:60px;background:#123f32;color:#eaf5ee;padding:42px 22px 20px}.
 <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav>
 <a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('programs')">Programs</a><a onclick="showPage('ebooks')">eBooks</a><a onclick="showPage('courses')">Courses</a><a onclick="showPage('counselling')">Counselling</a><a onclick="showPage('blogs')">Blogs</a><a onclick="showPage('contact')">Contact</a>
-</nav><button class="navbtn" onclick="showPage('ebooks')">Explore eBooks →</button></div></header>
+</nav><button class="navbtn" onclick="showPage('superadmin')">Super Admin</button></div></header>
 <main>
 <div id="home" class="page active">
 <div class="hero"><div><div class="eyebrow">A healthier life begins with awareness</div><h1>Transform your lifestyle. <span style="color:var(--green)">Reclaim your wellbeing.</span></h1><p>Explore lifestyle education, guided learning, stress management and wellness programs designed to support healthier everyday choices.</p><div class="actions"><a class="btn" onclick="showPage('programs')">Explore Programs</a><a class="btn alt" onclick="showPage('about')">Discover Our Institute</a></div></div><div class="visual"><div class="plant">🌱</div><div class="visual-card">Small steps. Sustainable lifestyle changes.</div></div></div>
@@ -74,6 +77,83 @@ footer{margin-top:60px;background:#123f32;color:#eaf5ee;padding:42px 22px 20px}.
 <div id="therapies" class="page"><div class="eyebrow">Wellbeing services</div><h1>Therapies / Healing Methods</h1><p class="page-intro">This section introduces the therapies and healing methods offered by the institute. Add the institute's approved service descriptions, practitioner credentials, safety information and booking process before launch.</p><div class="grid"><div class="card"><div class="icon">🌿</div><h3>Therapy Information</h3><p>Service overview and approach.</p></div><div class="card"><div class="icon">🧘</div><h3>Healing Methods</h3><p>Descriptions of available methods.</p></div><div class="card"><div class="icon">📅</div><h3>Enquire / Book</h3><p>Contact the institute for availability.</p><a class="link" onclick="showPage('contact')">Contact us →</a></div></div></div>
 <div id="blogs" class="page"><div class="eyebrow">Ideas and community</div><h1>Blogs, Articles & Community</h1><p class="page-intro">A space for lifestyle education, institute updates, workshop announcements and community discussions.</p><div class="grid"><div class="card"><div class="icon">📝</div><h3>Healthy Lifestyle Habits</h3><p>Sample article card. Replace with reviewed institute content.</p><a class="link" onclick="demoAction('article')">Read article →</a></div><div class="card"><div class="icon">💬</div><h3>Community Forum</h3><p>Connect with learners and share questions in a moderated space.</p><a class="link" onclick="demoAction('community')">Join community →</a></div><div class="card"><div class="icon">⭐</div><h3>Testimonials / Success Stories</h3><p>Publish verified testimonials only with informed consent.</p><a class="link" onclick="demoAction('testimonials')">View stories →</a></div></div></div>
 <div id="contact" class="page"><div class="eyebrow">We would love to hear from you</div><h1>Contact the Institute</h1><p class="page-intro">Use this demo enquiry form to express interest in courses, workshops or counselling. Connect the form to your email or backend before publishing.</p><form class="form" onsubmit="event.preventDefault();alert('Thank you! This is a front-end demo; your enquiry was not sent.');this.reset()"><input required placeholder="Full name"><input required type="email" placeholder="Email address"><input placeholder="Phone number"><select><option>What are you interested in?</option><option>eBooks</option><option>Courses</option><option>Training / Workshop</option><option>Online Counselling</option><option>Other</option></select><textarea placeholder="Your message"></textarea><button class="btn">Send Enquiry</button></form></div>
+
+<div id="superadmin" class="page">
+ <div class="eyebrow">Institute management</div><h1>Super Admin Portal</h1>
+ <p class="page-intro">Manage eBooks, video courses, sales, enquiries and patient registrations.</p>
+ <div class="admin-portal" style="padding:0;margin:22px 0">
+  <div id="adminLogin" class="admin-login"><h2>Super Admin Login</h2><p class="page-intro">Demo access to the administration workspace.</p>
+   <div class="admin-field"><label>Username</label><input id="adminUser" value="superadmin"></div>
+   <div class="admin-field" style="margin-top:10px"><label>Password</label><input id="adminPass" type="password" value="Admin@123"></div>
+   <button class="btn" style="width:100%;margin-top:14px" onclick="adminLogin()">Login to Dashboard</button>
+   <div class="admin-note">Demo login: <b>superadmin</b> / <b>Admin@123</b>. Replace with secure server-side authentication before launch.</div>
+  </div>
+  <div id="adminWorkspace" class="admin-shell" style="display:none">
+   <aside class="admin-side"><h3>🌿 Super Admin</h3>
+    <button class="admin-nav active" onclick="adminPage('overview',this)">▦ Overview</button>
+    <button class="admin-nav" onclick="adminPage('ebooks',this)">📘 eBook Management</button>
+    <button class="admin-nav" onclick="adminPage('courses',this)">🎓 Course Management</button>
+    <button class="admin-nav" onclick="adminPage('sales',this)">▤ Sales & Purchases</button>
+    <button class="admin-nav" onclick="adminPage('enquiries',this)">✉ Enquiries</button>
+    <button class="admin-nav" onclick="adminPage('patients',this)">♙ Patient Registration</button>
+    <button class="admin-nav" onclick="adminPage('accounts',this)">⚙ User Accounts</button>
+    <button class="admin-nav" onclick="adminLogout()">↪ Logout</button>
+   </aside>
+   <div class="admin-content">
+    <section id="sa-overview" class="admin-page active">
+     <div class="admin-head"><div><h1>Dashboard</h1><span class="page-intro">Institute business and registration summary.</span></div><span class="admin-chip">Super Admin</span></div>
+     <div class="admin-stats">
+      <div class="admin-stat"><span>Total eBooks</span><strong id="saEbooks">2</strong></div><div class="admin-stat"><span>Video Courses</span><strong id="saCourses">6</strong></div><div class="admin-stat"><span>Total Purchases</span><strong id="saPurchases">128</strong></div><div class="admin-stat"><span>Registered Patients</span><strong id="saPatients">0</strong></div>
+     </div>
+     <div class="admin-stats">
+      <div class="admin-stat"><span>eBook Sales</span><strong id="saEbookSales">₹ 0</strong></div><div class="admin-stat"><span>Course Sales</span><strong id="saCourseSales">₹ 0</strong></div><div class="admin-stat"><span>Enquiries</span><strong id="saEnquiries">3</strong></div><div class="admin-stat"><span>New Enquiries</span><strong id="saNewEnquiries">3</strong></div>
+     </div>
+     <div class="admin-box"><h3>Super Admin responsibilities</h3><p>Upload eBooks and PDF files · Upload video lessons and set course pricing · Track purchases and revenue · Review contact and counselling enquiries · Register patients and create mobile-app access.</p><div class="admin-note">Sample/demo figures only. Real payments, video hosting, notifications and patient accounts require backend integration.</div></div>
+    </section>
+    <section id="sa-ebooks" class="admin-page">
+     <div class="admin-head"><div><h1>eBook Management</h1><span class="page-intro">Upload PDF eBooks, set prices and manage the digital library.</span></div></div>
+     <div class="admin-box"><h3>Upload New eBook</h3><form class="admin-form" onsubmit="saSaveEbook(event)">
+      <div class="admin-field"><label>eBook Title *</label><input id="saEbookTitle" required></div><div class="admin-field"><label>Price (₹) *</label><input id="saEbookPrice" type="number" min="0" required></div>
+      <div class="admin-field"><label>Author</label><input id="saEbookAuthor"></div><div class="admin-field"><label>Cover Image</label><input id="saEbookCover" type="file" accept="image/*"></div>
+      <div class="admin-field wide"><label>PDF File *</label><input id="saEbookFile" type="file" accept="application/pdf" required></div>
+      <div class="admin-field wide"><label>Description</label><textarea id="saEbookDesc"></textarea></div><div class="wide"><button class="btn">＋ Add eBook</button></div>
+     </form></div>
+     <div class="admin-box"><h3>Available eBooks</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Author</th><th>Price</th><th>Purchased</th><th>File</th></tr></thead><tbody id="saEbookRows"></tbody></table></div></div>
+    </section>
+    <section id="sa-courses" class="admin-page">
+     <div class="admin-head"><div><h1>Course Management</h1><span class="page-intro">Create courses, upload video lessons and set course prices.</span></div></div>
+     <div class="admin-box"><h3>Create / Upload Video Course</h3><form class="admin-form" onsubmit="saSaveCourse(event)">
+      <div class="admin-field"><label>Course Name *</label><input id="saCourseTitle" required></div><div class="admin-field"><label>Course Price (₹) *</label><input id="saCoursePrice" type="number" min="0" required></div>
+      <div class="admin-field"><label>Course Thumbnail</label><input id="saCourseImage" type="file" accept="image/*"></div><div class="admin-field"><label>Video File *</label><input id="saCourseVideo" type="file" accept="video/*" required></div>
+      <div class="admin-field"><label>Category</label><select id="saCourseCategory"><option>Lifestyle</option><option>Wellness</option><option>Stress Management</option><option>Personal Development</option></select></div><div class="admin-field"><label>Access Type</label><select id="saCourseAccess"><option>Paid</option><option>Free</option></select></div>
+      <div class="admin-field wide"><label>Description</label><textarea id="saCourseDesc"></textarea></div><div class="wide"><button class="btn">＋ Add Video Course</button></div>
+     </form><div class="admin-note">Large videos should be uploaded to cloud object/video storage in production, not stored inside the website database.</div></div>
+     <div class="admin-box"><h3>Courses & Purchase Summary</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Course</th><th>Category</th><th>Price</th><th>Purchased</th><th>Revenue</th><th>Video</th></tr></thead><tbody id="saCourseRows"></tbody></table></div></div>
+    </section>
+    <section id="sa-sales" class="admin-page">
+     <div class="admin-head"><div><h1>Sales & Purchases</h1><span class="page-intro">See how many people purchased each eBook and course.</span></div></div>
+     <div class="admin-box"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Type</th><th>Price</th><th>Purchased</th><th>Revenue</th></tr></thead><tbody id="saSalesRows"></tbody></table></div></div>
+    </section>
+    <section id="sa-enquiries" class="admin-page">
+     <div class="admin-head"><div><h1>Enquiries</h1><span class="page-intro">Contact, counselling and course enquiries from website forms.</span></div></div>
+     <div class="admin-box"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Type</th><th>Contact</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody id="saEnquiryRows"></tbody></table></div></div>
+    </section>
+    <section id="sa-patients" class="admin-page">
+     <div class="admin-head"><div><h1>Patient Registration</h1><span class="page-intro">Register patients and create mobile-app access.</span></div></div>
+     <div class="admin-box"><h3>Register New Patient</h3><form class="admin-form" onsubmit="saRegisterPatient(event)">
+      <div class="admin-field"><label>Patient Full Name *</label><input id="saPatientName" required></div><div class="admin-field"><label>Mobile Number *</label><input id="saPatientMobile" required type="tel" placeholder="+91"></div>
+      <div class="admin-field"><label>Email</label><input id="saPatientEmail" type="email"></div><div class="admin-field"><label>Date of Birth</label><input id="saPatientDob" type="date"></div>
+      <div class="admin-field"><label>Gender</label><select id="saPatientGender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></div><div class="admin-field"><label>Registration Type</label><select id="saPatientType"><option>Patient</option><option>Program Participant</option></select></div>
+      <div class="admin-field wide"><label>Registration Notes</label><textarea id="saPatientNotes"></textarea></div><div class="wide"><button class="btn">Create Patient & App Login</button></div>
+     </form><div id="saCredentialResult"></div><div class="admin-note">Production security: verify mobile OTP, issue a one-time activation link, and require patients to set their own password. Never store or send permanent plaintext passwords.</div></div>
+     <div class="admin-box"><h3>Registered Patients</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Patient</th><th>Mobile</th><th>Username</th><th>Type</th><th>Account Status</th></tr></thead><tbody id="saPatientRows"></tbody></table></div></div>
+    </section>
+    <section id="sa-accounts" class="admin-page"><div class="admin-head"><div><h1>User Accounts</h1><span class="page-intro">Patient mobile-app onboarding and access rules.</span></div></div><div class="admin-box"><h3>Account creation workflow</h3><ul class="checks"><li>Super Admin registers the patient.</li><li>System creates a unique app username.</li><li>Patient verifies registered mobile number using OTP.</li><li>System sends a secure activation link / one-time credential.</li><li>Patient sets their private password on first login.</li><li>Admin can disable or reactivate an account with authorization.</li></ul><div class="admin-note">Backend authentication, SMS delivery, access roles and audit logs must be implemented before production.</div></div></section>
+   </div>
+  </div>
+ </div>
+</div>
+
 <div id="privacy" class="page"><h1>Privacy Policy</h1><p class="page-intro">Demo placeholder. Publish a legally reviewed policy explaining data collected, purposes, retention, security, sharing and user rights.</p></div>
 <div id="terms" class="page"><h1>Terms & Conditions</h1><p class="page-intro">Demo placeholder. Add the institute's reviewed terms for website use, account access, course participation and purchases.</p></div>
 <div id="disclaimer" class="page"><h1>Disclaimer</h1><p class="page-intro">Educational content is not a substitute for professional medical advice, diagnosis or treatment. Consult a qualified healthcare professional for personal medical decisions.</p></div>
@@ -83,6 +163,42 @@ footer{margin-top:60px;background:#123f32;color:#eaf5ee;padding:42px 22px 20px}.
 <footer><div class="foot"><div><div class="brand" style="color:white"><span class="logo" style="background:#ffffff20">🌿</span><span>DIABETES REVERSAL<small style="color:#c7ddd1">LIFESTYLE INSTITUTE</small></span></div><p>Education, lifestyle learning and wellbeing support.</p></div><div><h4>Explore</h4><a onclick="showPage('about')">About Us</a><a onclick="showPage('lifestyle')">Diabetes & Lifestyle</a><a onclick="showPage('programs')">Trainings & Workshops</a><a onclick="showPage('ebooks')">eBooks</a><a onclick="showPage('courses')">Courses</a></div><div><h4>Support</h4><a onclick="showPage('counselling')">Online Counselling</a><a onclick="showPage('therapies')">Therapies</a><a onclick="showPage('blogs')">Blogs / Community</a><a onclick="showPage('testimonials')">Testimonials</a></div><div><h4>Policies</h4><a onclick="showPage('privacy')">Privacy Policy</a><a onclick="showPage('terms')">Terms & Conditions</a><a onclick="showPage('disclaimer')">Disclaimer</a><a onclick="showPage('refund')">Refund / Cancellation</a><a onclick="showPage('contact')">Contact</a></div></div><div class="copyright">© 2026 Diabetes Reversal Lifestyle Institute · Website demo · YouTube · Facebook · Instagram · LinkedIn · X · Telegram</div></footer>
 <script>
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');document.querySelector('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+
+const saEbooks=[
+{id:1,title:'120 Powerful Tips for Quick Stress Relief',author:'Institute',price:299,purchases:56,file:'stress-relief.pdf'},
+{id:2,title:'Firstborn: Discover Your Hidden Talents and Success',author:'Institute',price:399,purchases:30,file:'firstborn.pdf'}];
+const saCourses=[
+{id:1,title:'Diabetes Reversal',category:'Lifestyle',price:2499,purchases:18,video:'diabetes-course.mp4'},
+{id:2,title:'BP / Hypertension Relief',category:'Wellness',price:1999,purchases:12,video:'bp-course.mp4'},
+{id:3,title:'Paralysis Remedies',category:'Wellness',price:2999,purchases:4,video:'paralysis-course.mp4'},
+{id:4,title:'Pregnancy Stress Relief',category:'Stress Management',price:1499,purchases:3,video:'pregnancy-course.mp4'},
+{id:5,title:'Relief from Karma Effect',category:'Personal Development',price:999,purchases:2,video:'karma-course.mp4'},
+{id:6,title:'Develop Your Multiple Intelligences',category:'Personal Development',price:1799,purchases:3,video:'intelligences-course.mp4'}];
+const saEnquiries=[
+{name:'Priya S',type:'Counselling',contact:'priya@example.com · 98XXXXXX21',message:'Request for online counselling appointment',status:'New'},
+{name:'Karthik R',type:'Contact',contact:'karthik@example.com · 97XXXXXX14',message:'Interested in lifestyle program details',status:'New'},
+{name:'Meena K',type:'Course Enquiry',contact:'meena@example.com · 99XXXXXX08',message:'Need details about course fees',status:'New'}];
+let saPatients=[];
+function saEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saMoney(n){return '₹ '+Number(n||0).toLocaleString('en-IN')}
+function adminLogin(){if(document.getElementById('adminUser').value!=='superadmin'||document.getElementById('adminPass').value!=='Admin@123'){alert('Invalid demo credentials');return}document.getElementById('adminLogin').style.display='none';document.getElementById('adminWorkspace').style.display='grid';saRefresh()}
+function adminLogout(){document.getElementById('adminWorkspace').style.display='none';document.getElementById('adminLogin').style.display='block'}
+function adminPage(id,btn){document.querySelectorAll('.admin-page').forEach(x=>x.classList.remove('active'));document.getElementById('sa-'+id).classList.add('active');document.querySelectorAll('.admin-nav').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');saRefresh()}
+function saRefresh(){
+ const ec=saEbooks.reduce((a,x)=>a+x.purchases,0),cc=saCourses.reduce((a,x)=>a+x.purchases,0),er=saEbooks.reduce((a,x)=>a+x.price*x.purchases,0),cr=saCourses.reduce((a,x)=>a+x.price*x.purchases,0);
+ const put=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};
+ put('saEbooks',saEbooks.length);put('saCourses',saCourses.length);put('saPurchases',ec+cc);put('saPatients',saPatients.length);put('saEbookSales',saMoney(er));put('saCourseSales',saMoney(cr));put('saEnquiries',saEnquiries.length);put('saNewEnquiries',saEnquiries.filter(x=>x.status==='New').length);
+ let e=document.getElementById('saEbookRows');if(e)e.innerHTML=saEbooks.map(x=>`<tr><td><b>${saEsc(x.title)}</b></td><td>${saEsc(x.author)}</td><td>${saMoney(x.price)}</td><td>${x.purchases}</td><td>${saEsc(x.file)}</td></tr>`).join('');
+ e=document.getElementById('saCourseRows');if(e)e.innerHTML=saCourses.map(x=>`<tr><td><b>${saEsc(x.title)}</b></td><td>${saEsc(x.category)}</td><td>${saMoney(x.price)}</td><td>${x.purchases}</td><td>${saMoney(x.price*x.purchases)}</td><td>${saEsc(x.video)}</td></tr>`).join('');
+ e=document.getElementById('saSalesRows');if(e)e.innerHTML=[...saEbooks.map(x=>({...x,type:'eBook'})),...saCourses.map(x=>({...x,type:'Course'}))].map(x=>`<tr><td>${saEsc(x.title)}</td><td>${x.type}</td><td>${saMoney(x.price)}</td><td>${x.purchases}</td><td>${saMoney(x.price*x.purchases)}</td></tr>`).join('');
+ e=document.getElementById('saEnquiryRows');if(e)e.innerHTML=saEnquiries.map((x,i)=>`<tr><td>${saEsc(x.name)}</td><td>${saEsc(x.type)}</td><td>${saEsc(x.contact)}</td><td>${saEsc(x.message)}</td><td><span class="admin-chip">${x.status}</span></td><td><button class="admin-btn light" onclick="saResolveEnquiry(${i})">Mark handled</button></td></tr>`).join('');
+ e=document.getElementById('saPatientRows');if(e)e.innerHTML=saPatients.length?saPatients.map(x=>`<tr><td><b>${saEsc(x.name)}</b><br><small>${saEsc(x.email)}</small></td><td>${saEsc(x.mobile)}</td><td>${saEsc(x.username)}</td><td>${saEsc(x.type)}</td><td><span class="admin-chip">Activation pending</span></td></tr>`).join(''):'<tr><td colspan="5" class="admin-empty">No patients registered yet.</td></tr>';
+}
+function saSaveEbook(e){e.preventDefault();let f=document.getElementById('saEbookFile').files[0];if(!f){alert('Select a PDF file');return}saEbooks.push({id:Date.now(),title:document.getElementById('saEbookTitle').value,author:document.getElementById('saEbookAuthor').value||'Institute',price:+document.getElementById('saEbookPrice').value,purchases:0,file:f.name});e.target.reset();saRefresh();alert('eBook added to this demo. The file is not uploaded to a server.')}
+function saSaveCourse(e){e.preventDefault();let f=document.getElementById('saCourseVideo').files[0];if(!f){alert('Select a video file');return}let price=document.getElementById('saCourseAccess').value==='Free'?0:+document.getElementById('saCoursePrice').value;saCourses.push({id:Date.now(),title:document.getElementById('saCourseTitle').value,category:document.getElementById('saCourseCategory').value,price,purchases:0,video:f.name});e.target.reset();saRefresh();alert('Course added to this demo list. Video is not uploaded to cloud storage.')}
+function saResolveEnquiry(i){saEnquiries[i].status='Handled';saRefresh();alert('Enquiry marked handled in demo.')}
+function saRegisterPatient(e){e.preventDefault();let mobile=document.getElementById('saPatientMobile').value.trim();if(saPatients.some(x=>x.mobile===mobile)){alert('This mobile number is already registered');return}let username='DRLI'+mobile.replace(/\D/g,'').slice(-8);let p={name:document.getElementById('saPatientName').value,mobile,email:document.getElementById('saPatientEmail').value,type:document.getElementById('saPatientType').value,username};saPatients.push(p);document.getElementById('saCredentialResult').innerHTML=`<div class="generated-credentials"><b>Patient registered successfully (demo)</b><br>Mobile App Username: <b>${saEsc(username)}</b><br>Next: verify mobile OTP and send a secure activation link so the patient can set their own password.<br><small>No permanent password is displayed or stored in this demo.</small></div>`;e.target.reset();saRefresh()}
+
 function demoAction(type){alert('This is a clickable demo. '+type+' functionality will be connected in the production website.');}
 </script>
 </body></html>
